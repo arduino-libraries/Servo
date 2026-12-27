@@ -38,7 +38,8 @@ class ServoTimerHandler{
         const struct device *const counter_dev = DEVICE_DT_GET(TIMER);
         counter_start(counter_dev);
         struct counter_top_cfg top_cfg;
-        top_cfg.ticks = counter_us_to_ticks(counter_dev, servo_timer_base_us_tick);
+        // STM32 timers count from 0 to the top value, both included, so a tick lasts ticks + 1 counts.
+        top_cfg.ticks = counter_us_to_ticks(counter_dev, servo_timer_base_us_tick) - 1;
         top_cfg.callback = this->servo_timer_update; 
         top_cfg.user_data = &top_cfg;
         top_cfg.flags = 0;
